@@ -1,0 +1,15 @@
+# 构建产物
+bin/
+obj/
+dist/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

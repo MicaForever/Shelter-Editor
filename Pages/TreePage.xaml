@@ -1,0 +1,53 @@
+<Page
+    x:Class="ShelteredSE.Pages.TreePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource SwissWhite}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" />
+            <ColumnDefinition Width="1" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Padding="24,32,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <TextBlock Text="05" Style="{StaticResource SwissLabel}"
+                               Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                    <Rectangle Width="24" Height="1" Fill="{StaticResource SwissBlack}" VerticalAlignment="Center" />
+                    <TextBlock Text="存档树" Style="{StaticResource SwissLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Text="原始结构" Style="{StaticResource SwissHeading}" Margin="0,12,0,0" />
+                <TextBlock Style="{StaticResource SwissMeta}" Opacity="0.6" Margin="0,4,0,0"
+                           Text="节点名为游戏内部字段，读写依赖它定位" />
+            </StackPanel>
+
+            <TreeView Grid.Row="1" x:Name="XmlTree"
+                      SelectionMode="Single"
+                      Expanding="XmlTree_Expanding"
+                      SelectionChanged="XmlTree_SelectionChanged">
+                <TreeView.ItemContainerStyle>
+                    <Style TargetType="TreeViewItem">
+                        <Setter Property="MinHeight" Value="32" />
+                        <Setter Property="Padding" Value="4,0,8,0" />
+                        <Setter Property="FontSize" Value="15" />
+                        <Setter Property="FontFamily" Value="{StaticResource SwissFont}" />
+                    </Style>
+                </TreeView.ItemContainerStyle>
+            </TreeView>
+        </Grid>
+
+        <Rectangle Grid.Column="1" Fill="{StaticResource SwissBlack}" />
+
+        <ScrollViewer Grid.Column="2" Padding="48,40,48,48">
+            <StackPanel x:Name="EditorHost" Spacing="12" />
+        </ScrollViewer>
+    </Grid>
+</Page>

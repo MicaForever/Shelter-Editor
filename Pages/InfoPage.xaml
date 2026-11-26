@@ -1,0 +1,130 @@
+<Page
+    x:Class="ShelteredSE.Pages.InfoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource SwissWhite}"
+    SizeChanged="Page_SizeChanged">
+
+    <ScrollViewer Padding="48,40,48,64" HorizontalScrollMode="Disabled">
+        <Grid x:Name="Layout" MaxWidth="1200" HorizontalAlignment="Left" >
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="MainColumn" Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- 左栏：文字内容 -->
+            <StackPanel x:Name="MainStack" Grid.Row="0" Grid.Column="0"
+                        MaxWidth="780" HorizontalAlignment="Left">
+
+                <!-- 01 概览 -->
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <TextBlock Text="01" Style="{StaticResource SwissLabel}"
+                               Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                    <Rectangle Width="24" Height="1" Fill="{StaticResource SwissBlack}" VerticalAlignment="Center" />
+                    <TextBlock Text="概览" Style="{StaticResource SwissLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <TextBlock Text="先备份，再动手。" Style="{StaticResource SwissHeadingLg}"
+                           Margin="0,16,0,0" />
+
+                <TextBlock Style="{StaticResource SwissBody}" Margin="0,16,0,0"
+                           Text="支持 Sheltered 1 的存档修改：物品数量、世界参数、家庭成员属性，以及完整的存档树。所有处理都在本机完成，存档不会上传到任何地方。" />
+
+                <StackPanel Orientation="Horizontal" Spacing="32" Margin="0,24,0,0">
+                    <Button Content="打开存档文件" Style="{StaticResource SwissInlineButton}" Click="Open_Click" />
+                    <Button Content="保存修改" Style="{StaticResource SwissInlineButton}"
+                            Click="Save_Click" IsEnabled="False" x:Name="SaveButton" />
+                </StackPanel>
+
+                <Rectangle Height="1" Fill="{StaticResource SwissBlack}" Margin="0,48,0,0" />
+
+                <!-- 02 重要提示 -->
+                <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,32,0,0">
+                    <TextBlock Text="02" Style="{StaticResource SwissLabel}"
+                               Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                    <Rectangle Width="24" Height="1" Fill="{StaticResource SwissBlack}" VerticalAlignment="Center" />
+                    <TextBlock Text="重要提示" Style="{StaticResource SwissLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Margin="0,24,0,0">
+                    <Grid Height="64">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Fill="{StaticResource SwissRule}" />
+                        <TextBlock Grid.Column="2" Text="01" Style="{StaticResource SwissLabel}"
+                                   Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Text="填错值或改了不该改的字段，存档可能损坏。"
+                                   Style="{StaticResource SwissBody}" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Grid Height="64">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Fill="{StaticResource SwissRule}" />
+                        <TextBlock Grid.Column="2" Text="02" Style="{StaticResource SwissLabel}"
+                                   Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Style="{StaticResource SwissBody}" VerticalAlignment="Center"
+                                   Text="保存顺序：先写存档树，再写角色、物品与存档信息。" />
+                    </Grid>
+
+                    <Grid Height="64">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Fill="{StaticResource SwissRule}" />
+                        <TextBlock Grid.Column="2" Text="03" Style="{StaticResource SwissLabel}"
+                                   Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Style="{StaticResource SwissBody}" VerticalAlignment="Center"
+                                   Text="同一字段在存档树和其他页都改过时，以其他页为准。" />
+                    </Grid>
+                </StackPanel>
+
+                <Rectangle Height="1" Fill="{StaticResource SwissBlack}" Margin="0,48,0,0" />
+
+                <!-- 03 存档位置 -->
+                <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,32,0,0">
+                    <TextBlock Text="03" Style="{StaticResource SwissLabel}"
+                               Foreground="{StaticResource SwissRed}" VerticalAlignment="Center" />
+                    <Rectangle Width="24" Height="1" Fill="{StaticResource SwissBlack}" VerticalAlignment="Center" />
+                    <TextBlock Text="存档位置" Style="{StaticResource SwissLabel}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <TextBlock Text="Sheltered\saves\savedata_0n.dat" FontFamily="Consolas"
+                           FontSize="20" Margin="0,16,0,0" />
+
+                <TextBlock Style="{StaticResource SwissMeta}" Opacity="0.7" Margin="0,8,0,0"
+                           Text="只支持 Sheltered 1，不支持 Sheltered 2。编辑前请彻底退出游戏。" />
+            </StackPanel>
+
+            <!-- 色块：窄屏在下方，宽屏移到概览右侧 -->
+            <Border x:Name="PosterBlock" Grid.Column="0" Grid.Row="1"
+                    Background="{StaticResource SwissYellow}" Padding="48"
+                    Margin="0,48,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="改完记得回游戏" FontSize="32" FontWeight="Bold"
+                               FontFamily="{StaticResource SwissFontBold}" TextWrapping="Wrap"
+                               LineHeight="38" LineStackingStrategy="BlockLineHeight" />
+                    <TextBlock Text="重新读档" FontSize="32" FontWeight="Bold"
+                               FontFamily="{StaticResource SwissFontBold}" TextWrapping="Wrap"
+                               LineHeight="38" LineStackingStrategy="BlockLineHeight" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>
